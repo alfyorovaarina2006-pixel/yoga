@@ -138,7 +138,7 @@ footer{padding:28px 0;text-align:center;font-size:14px;color:#667771}
       <div>
         <h1>Йога, в которой есть место для вдоха</h1>
         <p>Небольшие группы, живая практика и внимательные преподаватели. Приходите без опыта: подберём уровень и покажем всё с нуля.</p>
-        <a class="btn" href="#contact">Записаться на пробное</a>
+        <a class="btn" href="#contact" onclick="ym(114229969,'reachGoal','lead_click')">Записаться на пробное</a>
         <a class="btn ghost" href="#schedule">Смотреть расписание</a>
       </div>
       <div class="breath" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
@@ -239,6 +239,7 @@ document.getElementById('form').addEventListener('submit', function(e){
     return;
   }
   // Здесь подключите отправку на ваш сервер или сервис форм
+  ym(114229969, 'reachGoal', 'form_submit');
   document.getElementById('ok').style.display = 'block';
   f.reset();
 });
