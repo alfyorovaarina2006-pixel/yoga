@@ -19,8 +19,8 @@ if __name__ == "__main__":
         print(f"{name}: A={pa:.2%} B={pb:.2%} diff={(pb-pa)*100:+.2f} п.п. "
               f"({pb/pa-1:+.1%}) z={z:.2f} p={p:.3f} CI=[{lo:.1f}; {hi:.1f}]")
 
-def sample_size(p1, p2):
-    za, zb = N.inv_cdf(0.975), N.inv_cdf(0.8)
-    return (za + zb) ** 2 * (p1*(1-p1) + p2*(1-p2)) / (p2 - p1) ** 2
+def power(p1, p2, n):
+    se = ((p1*(1-p1) + p2*(1-p2)) / n) ** 0.5
+    return N.cdf((p2 - p1) / se - N.inv_cdf(0.975))
 
-print("n на вариант:", round(sample_size(0.08, 0.1304)))
+print("мощность при 289 на вариант:", round(power(0.08, 0.1304, 289), 2))
